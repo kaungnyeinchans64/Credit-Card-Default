@@ -53,6 +53,16 @@ def main():
     st.title("Customer payment review")
     st.write("Estimate next-month credit card default risk and review six months of repayment history.")
     st.caption("Coursework demo using historical data from one bank in Taiwan. Enter invented values only. The app has no database.")
+    submission = BASE / "ICT336_Team123.zip"
+    if submission.is_file():
+        st.download_button(
+            "Download Team 123 submission ZIP",
+            data=submission.read_bytes(),
+            file_name=submission.name,
+            mime="application/zip",
+            on_click="ignore",
+        )
+
     metadata, nodes = load_model()
 
     a, b, c = st.columns(3)
